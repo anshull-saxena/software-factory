@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef0f3">
+<title>Software Factory</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body class="closed">
+<canvas id="sheet" aria-hidden="true"></canvas>
+<section id="welcome">
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="16" height="5.4" rx="1.6"/><rect class="moved" x="6" y="9.3" width="16" height="5.4" rx="1.6"/><rect x="2" y="16.6" width="16" height="5.4" rx="1.6"/></svg>
+  <h1 id="hello"></h1>
+  <div id="hello-box"></div>
+  <canvas id="hello-dots" aria-hidden="true"></canvas>
+  <p id="quote"></p>
+  <button id="start" class="btn" disabled>Start the factory<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+  <p class="error" role="alert"></p>
+</section>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div id="app" inert>
+  <header>
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="16" height="5.4" rx="1.6"/><rect class="moved" x="6" y="9.3" width="16" height="5.4" rx="1.6"/><rect x="2" y="16.6" width="16" height="5.4" rx="1.6"/></svg>
+    <strong>Software Factory</strong>
+    <button id="next"></button>
+    <svg id="gear" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M42 4h16l3 13 9 4 12-7 11 11-7 12 4 9 13 3v16l-13 3-4 9 7 12-11 11-12-7-9 4-3 13H42l-3-13-9-4-12 7L7 82l7-12-4-9-13-3V42l13-3 4-9-7-12L18 7l12 7 9-4ZM50 32a18 18 0 1 0 0 36 18 18 0 0 0 0-36Z" transform="translate(3 3) scale(.94)"/></svg>
+  </header>
+  <p id="paused" role="alert" hidden><span></span> <button id="resume" class="btn ghost">Resume</button></p>
+
+  <form id="composer">
+    <textarea id="text" name="text" rows="1" required aria-label="What should we build?" placeholder="What should we build? Say it roughly."></textarea>
+    <div class="options">
+      <select name="type" aria-label="Kind of task"><option value="feature">Change code</option><option value="ask">Answer a question</option><option value="alert">Fix a problem</option></select>
+      <select name="project" aria-label="Project"></select>
+      <select name="planFirst" aria-label="When to show the plan first"><option value="auto">Show big plans</option><option value="always">Always show plan</option><option value="never">Just do it</option></select>
+      <button class="btn">Add to queue</button>
+    </div>
+    <p class="error" role="alert"></p>
+  </form>
+
+  <main id="canvas">
+    <svg id="flows" aria-hidden="true"></svg>
+
+    <section id="queue">
+      <h2><span class="stage">1 CONTEXT</span>Work queue</h2>
+      <ol id="queue-list"></ol>
+    </section>
+
+    <section id="loops">
+      <h2><span class="stage">2 ACT</span>Harnessed loops</h2>
+      <div id="slots"></div>
+    </section>
+
+    <section id="gate">
+      <h2><span class="stage">3 VERIFY</span>Review gate</h2>
+      <div id="slab">
+        <button id="open-gate"><strong id="gate-count"></strong><span>a person decides</span></button>
+        <ol id="gate-list"></ol>
+      </div>
+    </section>
+
+    <section id="production">
+      <h2><span class="stage">LIVE</span>Production</h2>
+      <p class="huge"><strong id="shipped">0</strong><span>shipped</span></p>
+      <div id="chart" role="img"></div>
+      <p class="axis"><span>14 days ago</span><span>today</span></p>
+    </section>
+
+    <section id="memory">
+      <h2><span class="stage">4 LEARN</span>Local memory</h2>
+      <p class="huge"><strong id="lesson-count">0</strong><span id="lesson-word">lessons</span></p>
+      <div id="learned"><div id="lessons"></div><p id="playbook-note"></p></div>
+      <div id="right"></div>
+      <button id="open-memory" class="btn">Open memory</button>
+    </section>
+  </main>
+</div>
+
+<aside id="drawer" aria-label="Live log" hidden>
+  <div class="bar"><h2 id="drawer-title"></h2><button id="stop-task" class="btn ghost">Stop task</button><button id="close-drawer" class="btn ghost">Close</button></div>
+  <pre id="log" tabindex="0"></pre>
+</aside>
+
+<dialog id="review-dialog"><div id="review"></div></dialog>
+<dialog id="memory-dialog"><div id="memory-body"></div></dialog>
+</body>
+</html>

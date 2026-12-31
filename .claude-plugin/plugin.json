@@ -1,0 +1,10 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "description": "Three Claude Code workers, one review gate, and a local memory that learns from every decision.",
+  "author": { "name": "Anshul Saxena", "url": "https://github.com/anshull-saxena" },
+  "homepage": "https://github.com/anshull-saxena/software-factory",
+  "repository": "https://github.com/anshull-saxena/software-factory",
+  "license": "MIT",
+  "keywords": ["claude-code", "agents", "git-worktree", "code-review", "dashboard"]
+}

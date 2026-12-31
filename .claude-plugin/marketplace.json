@@ -1,0 +1,14 @@
+{
+  "name": "software-factory",
+  "owner": {
+    "name": "Anshul Saxena"
+  },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./",
+      "description": "Three Claude Code workers, one review gate, and a local memory that learns from every decision."
+    }
+  ],
+  "description": "Factory by Cleanseal: three Claude Code workers and one person who decides."
+}
